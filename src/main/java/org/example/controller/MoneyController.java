@@ -73,6 +73,7 @@ public class MoneyController {
 
     @PostMapping("track/page")
     public ResponseDTO<String> trackPage(@RequestBody TrackReq req){
+        moneyService.trackPage(req);
 
         return ResponseDTO.success("");
     }
