@@ -1,12 +1,10 @@
 package org.example.service.impl;
 
 import org.example.entity.*;
-import org.example.mapper.LonghuMapper;
-import org.example.mapper.NewFlowInvestorMapper;
-import org.example.mapper.NiuSanConnectMapper;
-import org.example.mapper.StockMapper;
+import org.example.mapper.*;
 import org.example.req.LongHuReq;
 import org.example.req.StockReq;
+import org.example.req.TrackReq;
 import org.example.resp.LhResp;
 import org.example.resp.NiuSanResp;
 import org.example.service.MoneyService;
@@ -36,6 +34,10 @@ public class MoneyServiceImpl implements MoneyService {
 
     @Autowired
     private LonghuMapper longhuMapper;
+
+    @Autowired
+    private TrackMapper trackMapper;
+
 
     @Override
     public List<NiuSanResp> queryNiuSanByName(String name) {
@@ -406,6 +408,18 @@ public class MoneyServiceImpl implements MoneyService {
             list.add(bean);
         }
         return compareData(list);
+    }
+
+    @Override
+    public void trackPage(TrackReq trackReq) {
+        List<TrackBean> trackBeanList=new ArrayList<>();
+        TrackBean trackBean=new TrackBean();
+        trackBean.setTrackIp(trackReq.getTrackIp());
+        trackBean.setTrackName(trackReq.getTrackName());
+        trackBean.setTrackAddress(trackReq.getTrackAddress());
+        trackBeanList.add(trackBean);
+        trackMapper.batchInsert(trackBeanList);
+
     }
 
     private List<LongHuCountBean> compareData(List<LongHuBean> list){

@@ -4,6 +4,7 @@ import org.example.entity.LongHuBean;
 import org.example.entity.LongHuCountBean;
 import org.example.entity.NewFlowInvertor;
 import org.example.entity.NiuSanConnect;
+import org.example.req.TrackReq;
 import org.example.resp.LhResp;
 import org.example.resp.NiuSanResp;
 import org.springframework.stereotype.Service;
@@ -30,6 +31,8 @@ public interface MoneyService {
 
 
     void insertNiuSanConnect(String name);
+
+    void trackPage(TrackReq trackReq);
 
 
 

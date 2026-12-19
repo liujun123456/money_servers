@@ -4,15 +4,13 @@ import org.example.dto.ResponseDTO;
 import org.example.entity.LongHuBean;
 import org.example.entity.LongHuCountBean;
 import org.example.entity.NiuSanConnect;
+import org.example.req.TrackReq;
 import org.example.resp.LhResp;
 import org.example.resp.NiuSanResp;
 import org.example.service.MoneyService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.validation.annotation.Validated;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -71,6 +69,12 @@ public class MoneyController {
         }catch (Exception e){
             return ResponseDTO.success(new LhResp());
         }
+    }
+
+    @PostMapping("track/page")
+    public ResponseDTO<String> trackPage(@RequestBody TrackReq req){
+
+        return ResponseDTO.success("");
     }
 
 }

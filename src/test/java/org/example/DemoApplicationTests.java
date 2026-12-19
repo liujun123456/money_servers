@@ -44,6 +44,9 @@ class DemoApplicationTests {
     private LonghuMapper longhuMapper;
 
     @Autowired
+    private TrackMapper trackMapper;
+
+    @Autowired
     private HttpUtils utils;
 
     @Autowired
@@ -521,7 +524,7 @@ class DemoApplicationTests {
 
     }
 
-    //@Test
+//    @Test
     void queryLonghu() throws Exception {
 
         List<Stock> stockList=stockMapper.selectAll();
@@ -529,8 +532,8 @@ class DemoApplicationTests {
         for (Stock stock : stockList) {
             stockMap.put(stock.getTsCode(),stock);
         }
-        LocalDate start = LocalDate.of(2018, 1, 1);
-        LocalDate end   = LocalDate.of(2026, 11, 14);
+        LocalDate start = LocalDate.of(2026, 11, 20);
+        LocalDate end   = LocalDate.of(2026, 12, 13);
         DateTimeFormatter fmt = DateTimeFormatter.ofPattern("yyyyMMdd");
 
         for (LocalDate d = start; !d.isAfter(end); d = d.plusDays(1)) {
